@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+     * ==========================================
+     * HIREOVATE TOOLS - PRODUCTION BASELINE
+     * ==========================================
+     * VERSION: 1.0.0 (HTML/Vanilla JS Build)
+     * STATUS: LOCKED
+     * STYLE GUIDE: High-Intelligence Minimalism
+     * * To revert to this exact state in the future, 
+     * instruct the AI: "Revert to Hireovate V1.0"
+     * ==========================================
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hireovate Tools</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- PDF.js for Tool 2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+
+    <!-- Custom Styles & Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+        }
+        
+        ::selection {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #000000;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #A3A3A3; }
+
+        /* Animation utilities replicated from Tailwind animate-in */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInFromBottom { from { transform: translateY(1rem); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideInFromRight { from { transform: translateX(2rem); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        
+        .animate-fade-in { animation: fadeIn 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-slide-up { animation: slideInFromBottom 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-slide-left { animation: slideInFromRight 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-neutral-100 py-6 px-8 md:px-16 flex justify-between items-center bg-white/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3 text-black font-black text-2xl tracking-tighter">
+            <div class="bg-black text-white p-1.5 rounded-lg">
+                <i data-lucide="mic" class="w-5 h-5"></i>
+            </div>
+            Hireovate<span class="text-neutral-400">Tools</span>
+        </div>
+    </header>
+
+    <!-- Hero Intro -->
+    <section class="bg-white pt-24 pb-16 px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h1 class="text-5xl md:text-[5.5rem] font-black text-black tracking-tighter leading-[1.05]">
+                Accelerate your career transition.
+            </h1>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TOOL 1: INTERVIEW PREP                     -->
+    <!-- ========================================== -->
+    <main class="w-full max-w-5xl mx-auto px-6 md:px-12 pb-24 flex flex-col items-center">
+        
+        <!-- Tool Title & Subtitle -->
+        <div class="text-center mb-12 space-y-6 max-w-3xl">
+            <div class="inline-flex items-center gap-3 px-2 py-1.5 pr-6 bg-neutral-50 text-black rounded-full text-[10px] font-black tracking-[0.4em] uppercase border border-neutral-200">
+                <span class="w-6 h-6 rounded-full bg-black flex items-center justify-center text-white">1</span>
+                Practice Assistant
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-black text-black tracking-tighter">
+                Job Interview AI Practice Assistant
+            </h2>
+            
+            <p class="text-[10px] font-black text-[#10B981] uppercase tracking-[0.4em]">
+                Boost your confidence, ace the job interview
+            </p>
+            
+            <p class="text-lg text-neutral-500 leading-relaxed max-w-2xl mx-auto">
+                Practice job interview questions tailored to your specific job description. Get instant AI feedback, scoring, and elite suggestions to drastically improve your answers.
+            </p>
+        </div>
+
+        <!-- Tool 1 App Container -->
+        <div class="w-full bg-white rounded-[3.5rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] border border-neutral-200 p-8 sm:p-12 min-h-[600px] flex flex-col relative overflow-hidden transition-all duration-1000">
+            <div class="absolute top-0 left-0 w-full h-2 bg-black"></div>
+            <div id="tool1-container" class="flex-grow pt-4">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Highly Professional "Stress-Free" Value Proposition Section -->
+    <section class="w-full bg-neutral-50 border-y border-neutral-200 py-24 md:py-32">
+        <div class="max-w-[85rem] mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+            
+            <!-- Left: Professional Copy -->
+            <div class="lg:w-1/2 space-y-8">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-black leading-[1.05] tracking-tighter">
+                    Make your next <br /> job interview <br />
+                    <span class="text-[#10B981]">stress-free.</span>
+                </h2>
+                <div class="space-y-6 text-lg text-neutral-500 leading-relaxed max-w-xl">
+                    <p>
+                        Traditional interview preparation is fundamentally flawed. Reading static lists of questions fails to simulate the cognitive load and pressure of verbalizing an answer in real-time.
+                    </p>
+                    <p>
+                        By practicing out loud with our executive AI coach, you build critical muscle memory. You replace hesitation with structured, undeniable confidence, ensuring you never leave your career-defining moments to chance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Minimalist Matrix -->
+            <div class="lg:w-1/2 w-full max-w-2xl">
+                <div class="flex justify-between text-[10px] font-black text-neutral-400 uppercase tracking-[0.4em] mb-8 px-4">
+                    <div class="w-[42%] text-center">Without Hireovate</div>
+                    <div class="w-[42%] text-center text-black">With Hireovate</div>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Matrix Row 1 -->
+                    <div class="flex items-center justify-between group cursor-default">
+                        <div class="w-[42%] bg-white text-neutral-400 py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 border border-neutral-200 transition-colors">
+                            <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Unprepared</span>
+                        </div>
+                        <div class="w-[16%] flex justify-center text-neutral-300">
+                            <i data-lucide="arrow-right" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+                        </div>
+                        <div class="w-[42%] bg-[#10B981] text-white py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 shadow-[0_10px_30px_rgba(16,185,129,0.3)] transform transition-transform duration-700 hover:scale-[1.03]">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Organized & Ready</span>
+                        </div>
+                    </div>
+                    <!-- Matrix Row 2 -->
+                    <div class="flex items-center justify-between group cursor-default">
+                        <div class="w-[42%] bg-white text-neutral-400 py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 border border-neutral-200 transition-colors">
+                            <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Nervous</span>
+                        </div>
+                        <div class="w-[16%] flex justify-center text-neutral-300">
+                            <i data-lucide="arrow-right" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+                        </div>
+                        <div class="w-[42%] bg-[#10B981] text-white py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 shadow-[0_10px_30px_rgba(16,185,129,0.3)] transform transition-transform duration-700 hover:scale-[1.03]">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Confident Recall</span>
+                        </div>
+                    </div>
+                    <!-- Matrix Row 3 -->
+                    <div class="flex items-center justify-between group cursor-default">
+                        <div class="w-[42%] bg-white text-neutral-400 py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 border border-neutral-200 transition-colors">
+                            <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Ghosted</span>
+                        </div>
+                        <div class="w-[16%] flex justify-center text-neutral-300">
+                            <i data-lucide="arrow-right" class="w-6 h-6 sm:w-8 sm:h-8"></i>
+                        </div>
+                        <div class="w-[42%] bg-[#10B981] text-white py-6 px-4 rounded-[2rem] flex flex-col sm:flex-row items-center justify-center gap-3 shadow-[0_10px_30px_rgba(16,185,129,0.3)] transform transition-transform duration-700 hover:scale-[1.03]">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span class="font-bold text-sm sm:text-base text-center leading-tight">Final Offers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TOOL 2: AI DISRUPTION ANALYZER             -->
+    <!-- ========================================== -->
+    <section class="w-full bg-neutral-900 text-white py-24 md:py-32">
+        <main class="w-full max-w-5xl mx-auto px-6 md:px-12 flex flex-col items-center">
+            
+            <!-- Tool 2 Title & Subtitle -->
+            <div class="text-center mb-16 space-y-6 max-w-3xl">
+                <div class="inline-flex items-center gap-3 px-2 py-1.5 pr-6 bg-black text-white rounded-full text-[10px] font-black tracking-[0.4em] uppercase border border-neutral-800">
+                    <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-black">2</span>
+                    Disruption Analyzer
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl font-black text-white tracking-tighter">
+                    AI Disruption & Upskilling Analyzer
+                </h2>
+                
+                <p class="text-[10px] font-black text-[#10B981] uppercase tracking-[0.4em]">
+                    Future-Proof Your Career Trajectory
+                </p>
+                
+                <p class="text-lg text-neutral-400 leading-relaxed max-w-2xl mx-auto">
+                    Are your daily tasks going to be automated? Paste your CV or LinkedIn summary to get an instant AI risk score out of 100, plus a targeted roadmap of skills you need to stay relevant.
+                </p>
+            </div>
+
+            <!-- Tool 2 App Container -->
+            <div class="w-full bg-white text-black rounded-[3.5rem] shadow-2xl border border-neutral-200 p-8 sm:p-12 min-h-[600px] flex flex-col relative overflow-hidden transition-all duration-1000">
+                <div class="absolute top-0 left-0 w-full h-2 bg-[#10B981]"></div>
+                <div id="tool2-container" class="flex-grow pt-4">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+            
+        </main>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-12 text-center text-neutral-400 border-t border-neutral-100">
+        <p class="text-[10px] uppercase tracking-[0.4em] font-black">© 2026 Hireovate. All rights reserved.</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        const API_KEY = ""; // Provided by the execution environment
+
+        // ==========================================
+        // TOOL 1 STATE
+        // ==========================================
+        const state1 = {
+            view: 'input', // input, generating_qs, interview, evaluating, feedback, done
+            jobDescription: '',
+            questions: [],
+            currentQuestionIndex: 0,
+            timeLeft: 180,
+            isRecording: false,
+            transcript: '',
+            interimTranscript: '',
+            feedbackData: null
+        };
+
+        let recognition1 = null;
+        let timer1 = null;
+
+        // Initialize Speech Recognition
+        if (window.SpeechRecognition || window.webkitSpeechRecognition) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition1 = new SpeechRecognition();
+            recognition1.continuous = true;
+            recognition1.interimResults = true;
+            recognition1.lang = 'en-US';
+
+            recognition1.onresult = (event) => {
+                let currentInterim = '';
+                let currentFinal = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        currentFinal += event.results[i][0].transcript + ' ';
+                    } else {
+                        currentInterim += event.results[i][0].transcript;
+                    }
+                }
+                if (currentFinal) state1.transcript += currentFinal;
+                state1.interimTranscript = currentInterim;
+                updateTranscriptUI();
+            };
+
+            recognition1.onerror = (event) => console.error("Speech recognition error", event.error);
+            recognition1.onend = () => {
+                if (state1.isRecording && state1.timeLeft > 0) {
+                    try { recognition1.start(); } catch(e) {}
+                }
+            };
+        }
+
+        // ==========================================
+        // TOOL 2 STATE
+        // ==========================================
+        const state2 = {
+            view: 'input', // input, analyzing, result
+            profileInput: '',
+            disruptionData: null,
+            isExtractingPdf: false
+        };
+
+        // ==========================================
+        // API HELPER
+        // ==========================================
+        async function callGeminiAPI(prompt, systemInstruction, schema) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${API_KEY}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: { responseMimeType: "application/json", responseSchema: schema }
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt < 5; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const data = await response.json();
+                    const textResult = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!textResult) throw new Error("Empty response from API");
+                    return JSON.parse(textResult);
+                } catch (error) {
+                    if (attempt === 4) throw error;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        // --- Helpers ---
+        function formatTime(seconds) {
+            return `${Math.floor(seconds / 60)}:${(seconds % 60).toString().padStart(2, '0')}`;
+        }
+
+        function getTool1ScoreColor(score) {
+            if (score >= 80) return 'text-[#10B981]';
+            if (score >= 60) return 'text-neutral-500';
+            return 'text-neutral-900';
+        }
+
+        function getRiskColor(score) {
+            if (score >= 70) return { text: 'text-black', bg: 'bg-neutral-50', border: 'border-black' };
+            if (score >= 40) return { text: 'text-neutral-500', bg: 'bg-neutral-50', border: 'border-neutral-200' };
+            return { text: 'text-[#10B981]', bg: 'bg-[#10B981]/10', border: 'border-[#10B981]' };
+        }
+
+        function escapeHTML(str) {
+            return str ? str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag])) : '';
+        }
+
+        // ==========================================
+        // TOOL 1 LOGIC & RENDERING
+        // ==========================================
+        async function generateQuestions() {
+            const ta = document.getElementById('t1-job-desc');
+            state1.jobDescription = ta ? ta.value : '';
+            if (state1.jobDescription.trim().length < 50) return;
+            
+            state1.view = 'generating_qs';
+            renderTool1();
+
+            const prompt = `Based on the following Job Description, generate 5 world-class, medium-difficulty interview questions that a hiring manager would actually ask. Make them behavioral and situational. Job Description: \n\n${state1.jobDescription}`;
+            const systemInstruction = "You are an expert technical recruiter and hiring manager.";
+            const schema = { type: "ARRAY", items: { type: "STRING" } };
+
+            try {
+                const generatedQuestions = await callGeminiAPI(prompt, systemInstruction, schema);
+                state1.questions = generatedQuestions;
+                state1.currentQuestionIndex = 0;
+                state1.view = 'interview';
+                renderTool1();
+            } catch (error) {
+                alert("Failed to generate questions. Please try again.");
+                state1.view = 'input';
+                renderTool1();
+            }
+        }
+
+        async function evaluateAnswer() {
+            state1.view = 'evaluating';
+            renderTool1();
+
+            const currentQ = state1.questions[state1.currentQuestionIndex];
+            const fullTranscript = state1.transcript + state1.interimTranscript;
+            
+            if (fullTranscript.trim().length < 10) {
+                state1.feedbackData = {
+                    score: 10,
+                    whatWentWell: "You successfully started the recording.",
+                    areasForImprovement: "Your answer was too short to properly evaluate. In a real interview, silence or overly brief answers can be seen as a lack of experience or preparation.",
+                    actionableAdvice: "Ensure you provide a complete response using the STAR method (Situation, Task, Action, Result) to give the interviewer enough context. Aim to speak clearly for at least 1-2 minutes.",
+                    sampleAnswer: "To answer this effectively, you should aim for a 1-2 minute response detailing a specific scenario, what you did, and the positive outcome."
+                };
+                state1.view = 'feedback';
+                renderTool1();
+                return;
+            }
+
+            const prompt = `Evaluate the candidate's answer to the following interview question.\nQuestion: "${currentQ}"\nCandidate's Transcript: "${fullTranscript}"\nProvide a rigorous, world-class evaluation. Look for modern best practices like the STAR method, clear communication, business impact, and relevance.`;
+            const systemInstruction = "You are an elite, world-renowned executive interview coach. You provide incredibly detailed, lengthy, and highly actionable feedback that elevates candidates to the top 1%.";
+            const schema = {
+                type: "OBJECT",
+                properties: {
+                    score: { type: "INTEGER", description: "Score from 1 to 100 based on quality, clarity, structure, and depth." },
+                    whatWentWell: { type: "STRING" },
+                    areasForImprovement: { type: "STRING" },
+                    actionableAdvice: { type: "STRING" },
+                    sampleAnswer: { type: "STRING" }
+                },
+                required: ["score", "whatWentWell", "areasForImprovement", "actionableAdvice", "sampleAnswer"]
+            };
+
+            try {
+                state1.feedbackData = await callGeminiAPI(prompt, systemInstruction, schema);
+                state1.view = 'feedback';
+                renderTool1();
+            } catch (error) {
+                alert("Failed to evaluate answer. Please try again.");
+                state1.view = 'interview';
+                renderTool1();
+            }
+        }
+
+        function toggleRecording() {
+            if (state1.isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        }
+
+        function startRecording() {
+            if (!recognition1) {
+                alert("Speech Recognition is not supported in this browser. Please use Google Chrome.");
+                return;
+            }
+            state1.transcript = '';
+            state1.interimTranscript = '';
+            state1.timeLeft = 180;
+            state1.isRecording = true;
+            updateRecordingUI();
+            
+            try { recognition1.start(); } catch (e) { console.log("Audio already started"); }
+            
+            clearInterval(timer1);
+            timer1 = setInterval(() => {
+                state1.timeLeft--;
+                if (state1.timeLeft <= 0) {
+                    stopRecording();
+                } else {
+                    document.getElementById('t1-timer').innerText = formatTime(state1.timeLeft);
+                }
+            }, 1000);
+        }
+
+        function stopRecording() {
+            state1.isRecording = false;
+            clearInterval(timer1);
+            if (recognition1) recognition1.stop();
+            evaluateAnswer();
+        }
+
+        function nextQuestion() {
+            if (state1.currentQuestionIndex < state1.questions.length - 1) {
+                state1.currentQuestionIndex++;
+                state1.transcript = '';
+                state1.interimTranscript = '';
+                state1.timeLeft = 180;
+                state1.view = 'interview';
+                renderTool1();
+            } else {
+                state1.view = 'done';
+                renderTool1();
+            }
+        }
+
+        // Tool 1 Partial UI Updates
+        function updateTranscriptUI() {
+            const container = document.getElementById('t1-transcript-container');
+            if (container) {
+                const text = (state1.transcript || state1.interimTranscript) ? 
+                    `${state1.transcript} <span class="text-neutral-400">${state1.interimTranscript}</span>` : '';
+                
+                if (text && container.classList.contains('hidden')) {
+                    container.classList.remove('hidden');
+                }
+                document.getElementById('t1-transcript-text').innerHTML = text;
+            }
+        }
+
+        function updateRecordingUI() {
+            const btn = document.getElementById('t1-btn-mic');
+            const icon = document.getElementById('t1-icon-mic');
+            const label = document.getElementById('t1-mic-label');
+            
+            if (state1.isRecording) {
+                btn.className = 'w-24 h-24 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 bg-red-500 animate-pulse scale-110 text-white';
+                icon.setAttribute('data-lucide', 'mic-off');
+                label.innerText = 'Recording... Click to stop';
+            } else {
+                btn.className = 'w-24 h-24 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 bg-black hover:scale-105 text-white';
+                icon.setAttribute('data-lucide', 'mic');
+                label.innerText = 'Click mic to begin';
+            }
+            lucide.createIcons();
+        }
+
+        function renderTool1() {
+            const container = document.getElementById('tool1-container');
+            let html = '';
+
+            if (state1.view === 'input') {
+                html = `
+                    <div class="flex flex-col gap-6 animate-slide-up">
+                        <div class="bg-neutral-50 rounded-2xl p-6 md:p-8 border border-neutral-100">
+                            <div class="flex items-center gap-3 mb-4">
+                                <i data-lucide="mouse-pointer-click" class="text-black w-6 h-6"></i>
+                                <h3 class="text-black font-black text-xl tracking-tight">How to use this tool:</h3>
+                            </div>
+                            <div class="space-y-4 text-neutral-600 text-sm md:text-base leading-relaxed">
+                                <p class="font-bold text-black">Here is exactly what you need to do:</p>
+                                <ol class="list-decimal list-outside ml-5 space-y-3">
+                                    <li>Open a new tab and go find the exact job you want to apply for (on LinkedIn, Indeed, or the company website).</li>
+                                    <li>Scroll down to the part that says <strong>"Job Description"</strong> or <strong>"What you'll be doing"</strong>.</li>
+                                    <li>Highlight all of that text with your mouse, right-click, and hit <strong>Copy</strong>.</li>
+                                    <li>Come back here, right-click inside the big white box below, and hit <strong>Paste</strong>.</li>
+                                    <li>Click the black <strong>"Generate Questions"</strong> button and wait a few seconds!</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="relative mt-2">
+                            <textarea id="t1-job-desc"
+                                class="w-full h-80 p-6 text-base sm:text-lg border border-neutral-200 rounded-[1.5rem] focus:ring-1 focus:ring-black focus:border-black transition-all resize-y shadow-sm text-black placeholder-neutral-400 bg-white"
+                                placeholder="Paste the job description right here...">${escapeHTML(state1.jobDescription)}</textarea>
+                        </div>
+                        
+                        <button id="t1-btn-generate"
+                            class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-6 px-8 rounded-full transition-transform hover:scale-[1.02] duration-300 shadow-md flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group text-sm uppercase tracking-widest"
+                            disabled>
+                            <span>Generate Questions</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                `;
+            } else if (state1.view === 'generating_qs' || state1.view === 'evaluating') {
+                const msg = state1.view === 'generating_qs' ? "Analyzing Description" : "Analyzing Metrics";
+                html = `
+                    <div class="flex flex-col items-center justify-center h-80 space-y-8 animate-fade-in">
+                        <div class="relative w-16 h-16">
+                            <div class="absolute inset-0 border-2 border-neutral-100 rounded-full"></div>
+                            <div class="absolute inset-0 border-2 border-black rounded-full border-t-transparent animate-spin"></div>
+                        </div>
+                        <p class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400 animate-pulse text-center max-w-xs">${msg}</p>
+                    </div>
+                `;
+            } else if (state1.view === 'interview') {
+                html = `
+                    <div class="flex flex-col h-full animate-fade-in">
+                        <div class="mb-8 flex justify-between items-center text-[10px] uppercase tracking-[0.4em] font-black text-black">
+                            <span class="bg-neutral-100 px-4 py-2 rounded-full">Question ${state1.currentQuestionIndex + 1} / ${state1.questions.length}</span>
+                            <div class="flex items-center gap-2 bg-[#10B981]/10 text-[#10B981] px-4 py-2 rounded-full">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
+                                <span id="t1-timer">${formatTime(state1.timeLeft)}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow flex flex-col items-center justify-center text-center space-y-10 py-6">
+                            <h2 class="text-3xl font-bold text-black leading-tight max-w-2xl">
+                                "${escapeHTML(state1.questions[state1.currentQuestionIndex])}"
+                            </h2>
+                            <div class="text-6xl font-black text-neutral-200 font-mono tracking-tighter" id="t1-big-timer">
+                                ${formatTime(state1.timeLeft)}
+                            </div>
+                            <div class="pt-8 w-full flex flex-col items-center gap-6">
+                                <button id="t1-btn-mic"
+                                    class="w-24 h-24 rounded-full flex items-center justify-center shadow-lg transition-transform duration-300 bg-black hover:scale-105 text-white">
+                                    <i id="t1-icon-mic" data-lucide="mic" class="w-8 h-8"></i>
+                                </button>
+                                <div id="t1-mic-label" class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400">
+                                    Click mic to begin
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="t1-transcript-container" class="mt-8 p-6 bg-neutral-50 rounded-2xl border border-neutral-100 text-sm text-neutral-600 italic h-32 overflow-y-auto hidden">
+                            <span id="t1-transcript-text"></span>
+                        </div>
+                    </div>
+                `;
+            } else if (state1.view === 'feedback') {
+                const fData = state1.feedbackData;
+                const scoreColor = getTool1ScoreColor(fData.score);
+                const isHighScore = fData.score >= 85;
+                
+                html = `
+                    <div class="flex flex-col gap-8 animate-slide-left h-full max-h-[75vh] overflow-y-auto pr-2 custom-scrollbar pb-8">
+                        ${isHighScore ? `
+                            <div class="bg-[#10B981] p-1 rounded-2xl shadow-sm animate-fade-in">
+                                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 flex items-center gap-4 text-white">
+                                    <div class="bg-white/20 p-3 rounded-full"><i data-lucide="trophy" class="w-6 h-6 text-white"></i></div>
+                                    <div>
+                                        <h4 class="font-bold text-base tracking-tight">OUTSTANDING PERFORMANCE</h4>
+                                        <p class="text-white/80 text-sm mt-1">You scored in the elite tier. An answer of this caliber strongly signals you are ready.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center justify-between border-b border-neutral-100 pb-6">
+                            <h3 class="text-2xl font-bold text-black tracking-tight">Analysis & Feedback</h3>
+                            <div class="flex items-center gap-3 bg-neutral-50 px-6 py-3 rounded-2xl border border-neutral-100">
+                                <span class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400">Score</span>
+                                <span class="text-4xl font-black ${scoreColor}">${fData.score}</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="bg-white rounded-[2rem] border border-neutral-200 shadow-sm overflow-hidden">
+                                <div class="bg-neutral-50 px-6 py-4 border-b border-neutral-100 flex items-center gap-3">
+                                    <i data-lucide="thumbs-up" class="text-black w-5 h-5"></i>
+                                    <h4 class="text-[10px] uppercase tracking-[0.4em] font-black text-black">What Went Well</h4>
+                                </div>
+                                <div class="p-6 text-neutral-600 text-base leading-relaxed whitespace-pre-wrap">${escapeHTML(fData.whatWentWell)}</div>
+                            </div>
+
+                            <div class="bg-white rounded-[2rem] border border-neutral-200 shadow-sm overflow-hidden">
+                                <div class="bg-neutral-50 px-6 py-4 border-b border-neutral-100 flex items-center gap-3">
+                                    <i data-lucide="trending-up" class="text-black w-5 h-5"></i>
+                                    <h4 class="text-[10px] uppercase tracking-[0.4em] font-black text-black">Areas for Improvement</h4>
+                                </div>
+                                <div class="p-6 text-neutral-600 text-base leading-relaxed whitespace-pre-wrap">${escapeHTML(fData.areasForImprovement)}</div>
+                            </div>
+
+                            <div class="bg-white rounded-[2rem] border border-[#10B981]/20 shadow-sm overflow-hidden">
+                                <div class="bg-[#10B981]/5 px-6 py-4 border-b border-[#10B981]/20 flex items-center gap-3">
+                                    <i data-lucide="lightbulb" class="text-[#10B981] w-5 h-5"></i>
+                                    <h4 class="text-[10px] uppercase tracking-[0.4em] font-black text-[#10B981]">Elite Advice</h4>
+                                </div>
+                                <div class="p-6 text-neutral-900 text-base leading-relaxed whitespace-pre-wrap font-medium">${escapeHTML(fData.actionableAdvice)}</div>
+                            </div>
+
+                            <div class="bg-black rounded-[2rem] shadow-xl overflow-hidden mt-6">
+                                <div class="bg-neutral-900 px-6 py-5 border-b border-neutral-800 flex items-center gap-3">
+                                    <i data-lucide="check-circle-2" class="text-[#10B981] w-5 h-5"></i>
+                                    <h4 class="text-[10px] uppercase tracking-[0.4em] font-black text-white">Target Sample Answer</h4>
+                                </div>
+                                <div class="p-8 text-neutral-300 text-base leading-relaxed whitespace-pre-wrap">"${escapeHTML(fData.sampleAnswer)}"</div>
+                            </div>
+                        </div>
+
+                        <div class="pt-8 mt-auto sticky bottom-0 bg-white pb-4">
+                            <button id="t1-btn-next"
+                                class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-6 px-8 rounded-full transition-transform hover:scale-[1.02] duration-300 shadow-md flex justify-center items-center gap-3 text-sm uppercase tracking-widest">
+                                ${state1.currentQuestionIndex < state1.questions.length - 1 ? 
+                                    `<span>Next Question</span><i data-lucide="arrow-right" class="w-5 h-5"></i>` : 
+                                    `<span>Complete Practice Session</span>`}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (state1.view === 'done') {
+                html = `
+                    <div class="flex flex-col items-center justify-center h-full space-y-8 text-center animate-fade-in py-12">
+                        <div class="w-24 h-24 bg-[#10B981]/10 rounded-full flex items-center justify-center"><i data-lucide="check" class="w-10 h-10 text-[#10B981]"></i></div>
+                        <div><h2 class="text-3xl font-black text-black tracking-tight mb-2">Session Complete</h2></div>
+                        <button id="t1-btn-reset" class="mt-6 bg-neutral-100 text-black hover:bg-neutral-200 font-bold py-4 px-8 rounded-full transition-transform hover:scale-[1.02] flex items-center gap-3 text-sm uppercase tracking-widest">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Start New Session
+                        </button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+
+            // Attach listeners
+            if (state1.view === 'input') {
+                const ta = document.getElementById('t1-job-desc');
+                const btn = document.getElementById('t1-btn-generate');
+                
+                // Enable button only if text >= 50
+                if (ta.value.length >= 50) btn.disabled = false;
+                
+                ta.addEventListener('input', (e) => {
+                    btn.disabled = e.target.value.length < 50;
+                });
+                btn.addEventListener('click', generateQuestions);
+            } else if (state1.view === 'interview') {
+                document.getElementById('t1-btn-mic').addEventListener('click', toggleRecording);
+                
+                // Keep UI synced for big timer if setInterval fired before next render
+                setInterval(() => {
+                    const bt = document.getElementById('t1-big-timer');
+                    if (bt) bt.innerText = formatTime(state1.timeLeft);
+                }, 1000);
+            } else if (state1.view === 'feedback') {
+                document.getElementById('t1-btn-next').addEventListener('click', nextQuestion);
+            } else if (state1.view === 'done') {
+                document.getElementById('t1-btn-reset').addEventListener('click', () => {
+                    state1.jobDescription = '';
+                    state1.questions = [];
+                    state1.view = 'input';
+                    renderTool1();
+                });
+            }
+        }
+
+        // ==========================================
+        // TOOL 2 LOGIC & RENDERING
+        // ==========================================
+        async function handlePdfUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.type === 'application/pdf') {
+                state2.isExtractingPdf = true;
+                renderTool2();
+
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await window.pdfjsLib.getDocument(arrayBuffer).promise;
+                    let extractedText = '';
+                    
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const textContent = await page.getTextContent();
+                        extractedText += textContent.items.map((item) => item.str).join(' ') + '\n';
+                    }
+                    
+                    state2.profileInput = extractedText;
+                } catch (error) {
+                    console.error("PDF Extraction Error:", error);
+                    alert("We couldn't read that PDF. Please try copying and pasting the text manually instead.");
+                } finally {
+                    state2.isExtractingPdf = false;
+                    document.getElementById('t2-file-input').value = '';
+                    renderTool2();
+                }
+            } else if (file.type === 'text/plain') {
+                state2.profileInput = await file.text();
+                document.getElementById('t2-file-input').value = '';
+                renderTool2();
+            } else {
+                alert("Please upload a PDF or a standard text (.txt) file.");
+            }
+        }
+
+        async function analyzeDisruption() {
+            const ta = document.getElementById('t2-profile-input');
+            state2.profileInput = ta ? ta.value : '';
+            if (state2.profileInput.trim().length < 30) return;
+
+            state2.view = 'analyzing';
+            renderTool2();
+
+            const prompt = `Perform a highly sophisticated, deep parsing of the following professional profile. 
+1. Industry Context: Provide a paragraph summarizing how advanced AI (referencing recent capabilities like Anthropic's Claude, OpenAI, or macro data from Gartner/McKinsey) is actively disrupting this specific sector and role.
+2. Vulnerabilities: Identify 3 to 4 specific parts of their job that are being actively attacked by AI. For each, provide a detailed, elite-level coaching paragraph explaining the mechanics of the disruption.
+3. Evolution Roadmap: Provide exactly 5 key strategic areas they must master to protect their role and evolve. Give detailed, actionable coaching for each area.
+
+Profile Context: \n\n${state2.profileInput}`;
+            const systemInstruction = "You are an elite, highly-sought-after Executive Career Coach and AI Futurist advising top professionals. You speak with authority, sophistication, and deep insight. You provide lengthy, detailed, and highly strategic coaching rather than basic lists. Your goal is to elevate the client's perspective.";
+            const schema = {
+                type: "OBJECT",
+                properties: {
+                    score: { type: "INTEGER", description: "Disruption Risk Score from 1 to 100 (100 = highly likely to be replaced)." },
+                    impactLevel: { type: "STRING", description: "Return either 'High Risk', 'Moderate Risk', or 'Low Risk'." },
+                    macroContext: { type: "STRING", description: "A detailed paragraph setting the macro context of AI disruption for this role, referencing elite sources like Gartner or Anthropic." },
+                    disruptedTasks: {
+                        type: "ARRAY",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                taskName: { type: "STRING", description: "The specific vulnerability area (e.g., 'Algorithmic Copy Generation')." },
+                                explanation: { type: "STRING", description: "A detailed, multi-sentence paragraph explaining exactly how AI disrupts this." }
+                            }
+                        }
+                    },
+                    evolutionAdvice: {
+                        type: "ARRAY",
+                        description: "Exactly 5 strategic areas.",
+                        items: {
+                            type: "OBJECT",
+                            properties: {
+                                strategy: { type: "STRING", description: "The high-level strategic shift." },
+                                actionStep: { type: "STRING", description: "A detailed coaching paragraph on how to execute this strategy and stay at the forefront." }
+                            }
+                        }
+                    }
+                },
+                required: ["score", "impactLevel", "macroContext", "disruptedTasks", "evolutionAdvice"]
+            };
+
+            try {
+                state2.disruptionData = await callGeminiAPI(prompt, systemInstruction, schema);
+                state2.view = 'result';
+                renderTool2();
+            } catch (error) {
+                alert("Failed to analyze profile. Please try again.");
+                state2.view = 'input';
+                renderTool2();
+            }
+        }
+
+        function renderTool2() {
+            const container = document.getElementById('tool2-container');
+            let html = '';
+
+            if (state2.view === 'input') {
+                html = `
+                    <div class="flex flex-col gap-6 animate-slide-up">
+                        <div class="bg-neutral-50 rounded-2xl p-6 md:p-8 border border-neutral-100">
+                            <div class="flex items-center gap-3 mb-6">
+                                <i data-lucide="download" class="text-black w-6 h-6"></i>
+                                <h3 class="text-black font-black text-xl tracking-tight">How to load your profile:</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-neutral-600">
+                                <div class="bg-white p-6 rounded-[1.5rem] border border-neutral-200 shadow-sm flex flex-col h-full">
+                                    <h4 class="font-bold text-black text-base mb-4 flex items-center gap-2">
+                                        <span class="bg-black text-white w-5 h-5 flex items-center justify-center rounded-full text-xs">A</span>
+                                        From LinkedIn
+                                    </h4>
+                                    <ol class="list-decimal list-outside ml-4 space-y-3 flex-grow">
+                                        <li>Open your LinkedIn profile page.</li>
+                                        <li>Click the <strong>"More"</strong> button (right below your profile picture).</li>
+                                        <li>Click <strong>"Save to PDF"</strong> to download it.</li>
+                                        <li>Click the green <strong>"Upload PDF"</strong> button below and select the file you just downloaded.</li>
+                                    </ol>
+                                </div>
+                                <div class="bg-white p-6 rounded-[1.5rem] border border-neutral-200 shadow-sm flex flex-col h-full">
+                                    <h4 class="font-bold text-black text-base mb-4 flex items-center gap-2">
+                                        <span class="bg-black text-white w-5 h-5 flex items-center justify-center rounded-full text-xs">B</span>
+                                        From a CV or Resume Document
+                                    </h4>
+                                    <ol class="list-decimal list-outside ml-4 space-y-3 flex-grow">
+                                        <li>Make sure your CV is saved as a <strong>.PDF</strong> format.</li>
+                                        <li>Click the green <strong>"Upload PDF"</strong> button below.</li>
+                                        <li>Select your CV file from your computer.</li>
+                                        <li><em>(Or simply open your document, copy all the text, and paste it directly into the box.)</em></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-neutral-200 rounded-[2rem] p-6 shadow-sm">
+                            <input type="file" accept=".pdf,.txt" id="t2-file-input" class="hidden" />
+                            
+                            <button id="t2-btn-upload"
+                                class="w-full mb-4 bg-[#10B981] hover:bg-emerald-400 text-black font-black py-4 px-6 rounded-2xl transition-all shadow-sm flex justify-center items-center gap-3 disabled:opacity-50"
+                                ${state2.isExtractingPdf ? 'disabled' : ''}>
+                                ${state2.isExtractingPdf ? 
+                                    `<i data-lucide="refresh-cw" class="w-5 h-5 animate-spin"></i><span>Extracting Text from PDF...</span>` : 
+                                    `<i data-lucide="file-up" class="w-5 h-5"></i><span>Upload Profile PDF</span>`
+                                }
+                            </button>
+
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="h-px bg-neutral-200 flex-grow"></div>
+                                <span class="text-[10px] font-black text-neutral-400 uppercase tracking-[0.4em]">OR PASTE MANUALLY</span>
+                                <div class="h-px bg-neutral-200 flex-grow"></div>
+                            </div>
+
+                            <textarea id="t2-profile-input"
+                                class="w-full h-64 p-6 text-base sm:text-lg border border-neutral-200 rounded-2xl focus:ring-1 focus:ring-black focus:border-black transition-all resize-y text-black placeholder-neutral-400 bg-neutral-50"
+                                placeholder="Text will appear here after upload, or you can paste it manually...">${escapeHTML(state2.profileInput)}</textarea>
+                        </div>
+                        
+                        <button id="t2-btn-analyze"
+                            class="w-full bg-black hover:bg-neutral-800 text-white font-bold py-6 px-8 rounded-full transition-transform hover:scale-[1.02] duration-300 shadow-md flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed group text-sm uppercase tracking-widest"
+                            disabled>
+                            <i data-lucide="radar" class="w-5 h-5 group-hover:rotate-90 transition-transform duration-500"></i>
+                            <span>Analyze Disruption Risk</span>
+                        </button>
+                    </div>
+                `;
+            } else if (state2.view === 'analyzing') {
+                html = `
+                    <div class="flex flex-col items-center justify-center h-80 space-y-8 animate-fade-in">
+                        <div class="relative w-16 h-16">
+                            <div class="absolute inset-0 border-2 border-neutral-100 rounded-full"></div>
+                            <div class="absolute inset-0 border-2 border-black rounded-full border-t-transparent animate-spin"></div>
+                        </div>
+                        <p class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400 animate-pulse text-center max-w-xs">Parsing Vulnerabilities</p>
+                    </div>
+                `;
+            } else if (state2.view === 'result') {
+                const data = state2.disruptionData;
+                const riskStyles = getRiskColor(data.score);
+
+                let tasksHtml = data.disruptedTasks.map((item, idx) => `
+                    <div class="bg-neutral-50 p-8 rounded-[2rem] border border-neutral-200 flex flex-col sm:flex-row items-start gap-6">
+                        <div class="bg-black text-white px-4 py-1.5 rounded-full text-[10px] uppercase tracking-[0.4em] font-black whitespace-nowrap mt-1">Vulnerability 0${idx + 1}</div>
+                        <div>
+                            <h4 class="font-black text-black text-xl mb-3 tracking-tight">${escapeHTML(item.taskName)}</h4>
+                            <p class="text-neutral-600 text-base leading-relaxed whitespace-pre-wrap">${escapeHTML(item.explanation)}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                let evoHtml = data.evolutionAdvice.map((item, idx) => `
+                    <div class="bg-white p-8 rounded-[2rem] border border-neutral-200 shadow-sm flex items-start gap-6">
+                        <div class="bg-neutral-100 text-black font-black w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-xl border border-neutral-200">0${idx + 1}</div>
+                        <div>
+                            <h4 class="font-black text-black text-xl mb-3 tracking-tight">${escapeHTML(item.strategy)}</h4>
+                            <p class="text-neutral-500 text-base leading-relaxed whitespace-pre-wrap">${escapeHTML(item.actionStep)}</p>
+                        </div>
+                    </div>
+                `).join('');
+
+                html = `
+                    <div class="flex flex-col gap-8 animate-slide-left h-full max-h-[75vh] overflow-y-auto pr-2 custom-scrollbar pb-8">
+                        <div class="p-8 rounded-[2.5rem] border ${riskStyles.bg} ${riskStyles.border} flex flex-col md:flex-row items-center justify-between gap-8">
+                            <div class="flex items-center gap-5">
+                                <div class="bg-white p-4 rounded-full shadow-sm border border-neutral-100">
+                                    <i data-lucide="shield-alert" class="w-8 h-8 ${riskStyles.text}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400 mb-2">Disruption Risk</h3>
+                                    <div class="text-3xl font-black ${riskStyles.text}">${escapeHTML(data.impactLevel)}</div>
+                                </div>
+                            </div>
+                            <div class="text-center bg-white px-10 py-6 rounded-[2rem] shadow-sm border border-neutral-100">
+                                <div class="text-6xl font-black ${riskStyles.text} tracking-tighter">${data.score}<span class="text-2xl text-neutral-300 font-bold">/100</span></div>
+                                <div class="text-[10px] uppercase tracking-[0.4em] font-black text-neutral-400 mt-2">Likelihood</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-[2rem] border border-neutral-200 shadow-sm overflow-hidden mt-2">
+                            <div class="bg-neutral-50 px-8 py-5 border-b border-neutral-200 flex items-center gap-3">
+                                <i data-lucide="globe" class="text-black w-5 h-5"></i>
+                                <h4 class="text-[10px] uppercase tracking-[0.4em] font-black text-black">Macro Industry Context</h4>
+                            </div>
+                            <div class="p-8 text-neutral-600 text-base leading-relaxed whitespace-pre-wrap">${escapeHTML(data.macroContext)}</div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-black text-black mb-6 tracking-tight flex items-center gap-3">
+                                <i data-lucide="activity" class="w-6 h-6 text-black"></i> Where Your Role is Actively Disrupted
+                            </h3>
+                            <div class="space-y-6">${tasksHtml}</div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-black text-black mb-6 tracking-tight flex items-center gap-3">
+                                <i data-lucide="book-open" class="w-6 h-6 text-[#10B981]"></i> Executive Evolution Roadmap (5 Pillars)
+                            </h3>
+                            <div class="space-y-6">${evoHtml}</div>
+                        </div>
+
+                        <div class="mt-8 bg-black p-8 sm:p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden flex flex-col items-center text-center">
+                            </a>
+                        </div>
+
+                        <div class="pt-6 mt-auto sticky bottom-0 bg-white pb-2">
+                            <button id="t2-btn-reset"
+                                class="w-full bg-neutral-100 hover:bg-neutral-200 text-black font-bold py-5 px-8 rounded-full transition-transform hover:scale-[1.02] flex justify-center items-center gap-3 text-sm uppercase tracking-widest">
+                                <i data-lucide="refresh-cw" class="w-5 h-5"></i> Analyze Another Profile
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+
+            // Attach listeners
+            if (state2.view === 'input') {
+                const ta = document.getElementById('t2-profile-input');
+                const btnAnalyze = document.getElementById('t2-btn-analyze');
+                const btnUpload = document.getElementById('t2-btn-upload');
+                const fileInput = document.getElementById('t2-file-input');
+                
+                // Set initial disabled state based on input
+                if (ta.value.length >= 30 && !state2.isExtractingPdf) btnAnalyze.disabled = false;
+                
+                ta.addEventListener('input', (e) => {
+                    btnAnalyze.disabled = e.target.value.length < 30 || state2.isExtractingPdf;
+                });
+                
+                btnAnalyze.addEventListener('click', analyzeDisruption);
+                
+                btnUpload.addEventListener('click', () => {
+                    if (!state2.isExtractingPdf) fileInput.click();
+                });
+                
+                fileInput.addEventListener('change', handlePdfUpload);
+            } else if (state2.view === 'result') {
+                document.getElementById('t2-btn-reset').addEventListener('click', () => {
+                    state2.profileInput = '';
+                    state2.view = 'input';
+                    renderTool2();
+                });
+            }
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderTool1();
+            renderTool2();
+        });
+    </script>
+</body>
+</html>
